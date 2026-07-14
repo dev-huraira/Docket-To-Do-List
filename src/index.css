@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #F0F6F9;
+    color: #1A2836;
+  }
+}
+
+/* Custom Scrollbar for a planner feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1A2836/10;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1A2836/20;
+}
+
+/* Slide in animation for new task rows */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide out / Fade out animation for deleted task rows */
+@keyframes fadeOutSlide {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+    max-height: 100px;
+    margin-bottom: 0px;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+    max-height: 0;
+    margin-bottom: 0px;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+}
+
+/* Custom drawing strikethrough animation */
+@keyframes drawStrike {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-out {
+  animation: fadeOutSlide 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom animated checkbox */
+.checkbox-custom {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #346E92;
+  border-radius: 2px;
+  background-color: transparent;
+  cursor: pointer;
+  transition: all 150ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox-custom:hover {
+  border-color: #1A2836;
+  background-color: rgba(52, 110, 146, 0.05);
+}
+
+.checkbox-custom.checked {
+  border-color: #5C8FA6;
+  background-color: transparent;
+}
+
+/* Strikethrough effect */
+.task-text {
+  position: relative;
+  display: inline-block;
+  transition: color 200ms ease;
+}
+
+.task-text-completed {
+  color: #1A2836;
+  opacity: 0.45;
+}
+
+.task-text-completed::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 52%;
+  height: 1px;
+  background-color: #1A2836;
+  opacity: 0.6;
+  animation: drawStrike 200ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
